@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="theme-color" content="#d9ceff">
+  <title>Griddle</title>
+  <link rel="icon" href="./icon.svg">
+</head>
+<body>
+  <div id="app"></div>
+  <dialog id="add" aria-labelledby="add-title">
+    <header><h2 id="add-title">Add a game</h2><button type="button" class="icon" data-act="close" aria-label="Close">&times;</button></header>
+    <input id="q" type="search" placeholder="Search 800+ daily games" aria-label="Search games" autocomplete="off">
+    <ul id="results"></ul>
+    <details id="own">
+      <summary>Add one that isn't listed</summary>
+      <form id="custom">
+        <label>Name <input id="c-name" required maxlength="60" autocomplete="off"></label>
+        <label>Link <input id="c-url" type="url" required placeholder="https://" autocomplete="off"></label>
+        <label>Preview image (optional) <input id="c-img" type="file" accept="image/*"></label>
+        <p id="c-error" role="alert"></p>
+        <button class="btn">Add game</button>
+      </form>
+    </details>
+  </dialog>
+  <dialog id="manage" aria-labelledby="manage-title">
+    <header><h2 id="manage-title">Hidden games and backup</h2><button type="button" class="icon" data-act="close" aria-label="Close">&times;</button></header>
+    <ul id="hidden"></ul>
+    <p id="dismissed"></p>
+    <h3>Backup</h3>
+    <p>Your games and clicks are saved in this browser only. Clearing its data erases them, so save a copy now and then.</p>
+    <div class="row">
+      <button type="button" class="btn" data-act="export">Save a backup</button>
+      <label class="btn soft">Restore a backup<input id="import" type="file" accept="application/json,.json"></label>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
